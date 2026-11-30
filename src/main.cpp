@@ -26,10 +26,9 @@ class $modify(PlayLayer) {
 			return;
 		}
 
-		PlayLayer::commitJumps();
-		const double deathPercent = static_cast<double>(PlayLayer::getCurrentPercent());
-
 		PlayLayer::destroyPlayer(player, object);
+
+		const double deathPercent = static_cast<double>(PlayLayer::getCurrentPercent());
 
 		if (deathPercent > m_fields->m_bestRunEnds[m_fields->m_runFrom]) {
 			m_fields->m_bestRunEnds[m_fields->m_runFrom] = deathPercent;
