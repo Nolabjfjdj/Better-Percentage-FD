@@ -21,11 +21,17 @@ class $modify(PlayLayer) {
 		}
 
 		const bool shouldRecord = object != m_anticheatSpike;
+		if (!shouldRecord) {
+			PlayLayer::destroyPlayer(player, object);
+			return;
+		}
+
+		PlayLayer::commitJumps();
 		const double deathPercent = static_cast<double>(PlayLayer::getCurrentPercent());
 
 		PlayLayer::destroyPlayer(player, object);
 
-		if (shouldRecord && deathPercent > m_fields->m_bestRunEnds[m_fields->m_runFrom]) {
+		if (deathPercent > m_fields->m_bestRunEnds[m_fields->m_runFrom]) {
 			m_fields->m_bestRunEnds[m_fields->m_runFrom] = deathPercent;
 		}
 	}
