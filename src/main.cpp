@@ -15,14 +15,18 @@ class $modify(PlayLayer) {
 	}
 
 	void destroyPlayer(PlayerObject* player, GameObject* object) {
+		if (m_isPlatformer) {
+			PlayLayer::destroyPlayer(player, object);
+			return;
+		}
+
+		const bool shouldRecord = object != m_anticheatSpike;
+		const double deathPercent = static_cast<double>(PlayLayer::getCurrentPercent());
+
 		PlayLayer::destroyPlayer(player, object);
 
-		if (m_isPlatformer) return;
-
-		if (object != m_anticheatSpike) {
-			if (PlayLayer::getCurrentPercent() > m_fields->m_bestRunEnds[m_fields->m_runFrom]) {
-				m_fields->m_bestRunEnds[m_fields->m_runFrom] = PlayLayer::getCurrentPercent();
-			}
+		if (shouldRecord && deathPercent > m_fields->m_bestRunEnds[m_fields->m_runFrom]) {
+			m_fields->m_bestRunEnds[m_fields->m_runFrom] = deathPercent;
 		}
 	}
 
